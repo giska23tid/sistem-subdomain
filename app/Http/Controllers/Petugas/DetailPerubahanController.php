@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use App\Notifications\StatusPermohonanNotification;
 use App\Services\SuratTindakLanjutService;
-
+use App\Models\DokumenPermohonan;
+use Illuminate\Support\Facades\Storage;
 class DetailPerubahanController extends Controller
 {
     /**
@@ -261,4 +262,46 @@ class DetailPerubahanController extends Controller
                 'Permohonan perubahan berhasil ditolak dan notifikasi telah diproses.'
             );
     }
+
+   /**
+     * Menampilkan dokumen permohonan perubahan secara langsung.
+     */
+    public function lihatDokumen($id)
+    {
+        abort_unless(
+            Auth::check() && Auth::user()->role === 'petugas',
+            403
+        );
+
+        $dokumen = DokumenPermohonan::with('permohonan')
+            ->findOrFail($id);
+
+        // Memastikan dokumen berasal dari permohonan perubahan.
+        abort_unless(
+            $dokumen->permohonan &&
+            $dokumen->permohonan->jenis_permohonan === 'perubahan',
+            404
+        );
+
+        $path = $dokumen->path_file;
+
+        // Memastikan file tersedia di penyimpanan.
+        abort_unless(
+            Storage::disk('public')->exists($path),
+            404,
+            'Dokumen tidak ditemukan.'
+        );
+
+        $filePath = Storage::disk('public')->path($path);
+
+        $mimeType = Storage::disk('public')->mimeType($path)
+            ?: 'application/octet-stream';
+
+        return response()->file($filePath, [
+            'Content-Type' => $mimeType,
+            'Content-Disposition' => 'inline; filename="' .
+                basename($dokumen->nama_file) . '"',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    } 
 }

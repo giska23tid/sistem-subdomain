@@ -424,7 +424,7 @@
 
         <div class="login-link">
             Sudah memiliki akun?
-            <a href="{{ route('login.opd') }}">Login di sini</a>
+            <a href="{{ route('login') }}">Login di sini</a>
         </div>
 
         <a href="{{ route('pilih-login') }}" class="back-link">

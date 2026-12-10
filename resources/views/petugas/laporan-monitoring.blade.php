@@ -463,10 +463,11 @@
                         <tr>
                             <th width="5%">No.</th>
                             <th>Nama Laporan</th>
+                            <th>Periode Monitoring</th>
                             <th>Tanggal Dibuat</th>
-                            <th class="text-center">Total Subdomain</th>
-                            <th class="text-center">Aktif</th>
-                            <th class="text-center">Nonaktif</th>
+                            <th class="text-center">Total Pemeriksaan</th>
+                            <th class="text-center">Hasil Aktif</th>
+                            <th class="text-center">Hasil Nonaktif</th>
                             <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
@@ -490,6 +491,18 @@
                                             {{ $laporan->nama_laporan }}
                                         </span>
                                     </div>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        @if ($laporan->tanggal_mulai && $laporan->tanggal_selesai)
+                                            {{ $laporan->tanggal_mulai->format('d/m/Y') }}
+                                            s.d.
+                                            {{ $laporan->tanggal_selesai->format('d/m/Y') }}
+                                        @else
+                                            -
+                                        @endif
+                                    </span>
                                 </td>
 
                                 <td>
@@ -523,7 +536,7 @@
                         @empty
 
                             <tr>
-                                <td colspan="7">
+                                <td colspan="8">
                                     <div class="empty-state">
 
                                         <div class="empty-icon">

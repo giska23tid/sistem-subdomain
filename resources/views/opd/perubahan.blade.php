@@ -636,6 +636,153 @@
                 width: 100%;
             }
         }
+
+        /* CONTOH SURAT PERUBAHAN SUBDOMAIN */
+        .example-letter-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 19px 21px;
+            margin-bottom: 22px;
+            background: #fff;
+            border: 1px solid #dce8f3;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(23, 55, 90, .035);
+        }
+
+        .example-letter-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .example-letter-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #1769a6;
+            background: #eaf4fd;
+            border-radius: 10px;
+            font-size: 21px;
+        }
+
+        .example-letter-info strong {
+            display: block;
+            color: #174b78;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .example-letter-info p {
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .btn-example-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-shrink: 0;
+            padding: 10px 15px;
+            color: #fff;
+            background: #1769a6;
+            border: 1px solid #1769a6;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .btn-example-letter:hover {
+            background: #125486;
+        }
+
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(12, 29, 48, .72);
+        }
+
+        .pdf-modal.active {
+            display: flex;
+        }
+
+        .pdf-modal-content {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1000px;
+            height: 90vh;
+            overflow: hidden;
+            background: #fff;
+            border-radius: 13px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .25);
+        }
+
+        .pdf-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+        .pdf-modal-header strong {
+            color: #123b65;
+            font-size: 14px;
+        }
+
+        .pdf-modal-close {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #52657c;
+            background: #f1f4f8;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .pdf-modal iframe {
+            width: 100%;
+            flex: 1;
+            border: none;
+        }
+
+        @media (max-width: 560px) {
+            .example-letter-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .btn-example-letter {
+                width: 100%;
+            }
+
+            .pdf-modal {
+                padding: 8px;
+            }
+
+            .pdf-modal-content {
+                height: 92vh;
+            }
+        }
     </style>
 </head>
 
@@ -666,6 +813,30 @@
                 <i class="bi bi-arrow-left-right"></i>
             </div>
         </header>
+
+        {{-- CONTOH SURAT PERUBAHAN NAMA SUBDOMAIN --}}
+        <div class="example-letter-card">
+            <div class="example-letter-info">
+                <div class="example-letter-icon">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                </div>
+
+                <div>
+                    <strong>Contoh Surat Perubahan Nama Subdomain</strong>
+                    <p>
+                        Silakan lihat contoh surat terlebih dahulu sebagai panduan
+                        dalam membuat surat permohonan perubahan nama subdomain.
+                    </p>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="btn-example-letter"
+                    id="openExampleLetter">
+                <i class="bi bi-eye"></i>
+                Lihat Contoh Surat
+            </button>
+        </div>
 
         {{-- NOTIFIKASI SUKSES DI ATAS --}}
         @if (session('success'))
@@ -1046,6 +1217,37 @@
 
     </main>
 
+    {{-- MODAL CONTOH SURAT --}}
+    <div class="pdf-modal"
+        id="exampleLetterModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="exampleLetterTitle">
+
+        <div class="pdf-modal-content">
+
+            <div class="pdf-modal-header">
+                <strong id="exampleLetterTitle">
+                    Contoh Surat Perubahan Nama Subdomain
+                </strong>
+
+                <button type="button"
+                        class="pdf-modal-close"
+                        id="closeExampleLetter"
+                        aria-label="Tutup contoh surat">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <iframe
+                id="exampleLetterFrame"
+                title="Contoh Surat Perubahan Nama Subdomain"
+                src="about:blank">
+            </iframe>
+
+        </div>
+    </div>
+
     <script>
         const MAX_FILE_SIZE = 2 * 1024 * 1024;
         const ALLOWED_EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png'];
@@ -1065,6 +1267,48 @@
         const errorMessage = document.getElementById('errorMessage');
         const cancelButton = document.getElementById('cancelButton');
 
+        // Modal contoh surat perubahan nama subdomain
+        const exampleLetterModal =
+            document.getElementById('exampleLetterModal');
+
+        const openExampleLetter =
+            document.getElementById('openExampleLetter');
+
+        const closeExampleLetter =
+            document.getElementById('closeExampleLetter');
+
+        const exampleLetterFrame =
+            document.getElementById('exampleLetterFrame');
+
+        const exampleLetterUrl =
+            @json(asset('dokumen/contoh-surat/contoh-surat-perubahan-subdomain.pdf'));
+
+        openExampleLetter.addEventListener('click', function () {
+            exampleLetterFrame.src = exampleLetterUrl;
+            exampleLetterModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeLetterModal() {
+            exampleLetterModal.classList.remove('active');
+            exampleLetterFrame.src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        closeExampleLetter.addEventListener('click', closeLetterModal);
+
+        exampleLetterModal.addEventListener('click', function (event) {
+            if (event.target === exampleLetterModal) {
+                closeLetterModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' &&
+                exampleLetterModal.classList.contains('active')) {
+                closeLetterModal();
+            }
+        });
         const fileInputs = [
             {
                 input: document.getElementById('surat'),

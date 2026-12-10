@@ -134,6 +134,19 @@
     color: #91b1d0;
 }
 
+.sidebar-bottom form {
+    margin: 0;
+}
+
+.sidebar-bottom .logout-link {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
 .sidebar-label-group {
     margin-top: 23px;
     margin-bottom: 10px;

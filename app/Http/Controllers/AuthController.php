@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
@@ -69,15 +68,19 @@ class AuthController extends Controller
         });
 
         return redirect()
-            ->route('login.opd')
+            ->route('login')
             ->with(
                 'success',
                 'Pendaftaran berhasil. Silakan login menggunakan email dan password.'
             );
     }
 
+
     /**
      * Registrasi akun Petugas Diskominfotik
+     *
+     * Metode tetap dipertahankan untuk kebutuhan
+     * pembuatan akun oleh pihak berwenang.
      */
     public function registerPetugas(Request $request)
     {
@@ -122,70 +125,68 @@ class AuthController extends Controller
         ]);
 
         return redirect()
-            ->route('login.petugas')
+            ->route('login')
             ->with(
                 'success',
-                'Pendaftaran akun petugas berhasil. Silakan login menggunakan email dan password.'
+                'Pendaftaran akun petugas berhasil.'
             );
     }
 
-    /**
-     * Login khusus OPD
-     */
-    public function loginOpd(Request $request)
-    {
-        return $this->authenticate($request, 'opd');
-    }
 
     /**
-     * Login khusus Petugas
+     * Login gabungan OPD dan Petugas Diskominfotik
      */
-    public function loginPetugas(Request $request)
-    {
-        return $this->authenticate($request, 'petugas');
-    }
-
-    /**
-     * Proses autentikasi berdasarkan role
-     */
-    private function authenticate(Request $request, string $role)
+    public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
+            'email' => [
+                'required',
+                'email',
+            ],
+            'password' => [
+                'required',
+                'string',
+            ],
         ]);
 
-        if (Auth::attempt($credentials)) {
-            $user = Auth::user();
+        // Memeriksa email dan password
+        if (!Auth::attempt($credentials)) {
+            return back()
+                ->withErrors([
+                    'email' => 'Email atau password yang Anda masukkan salah.',
+                ])
+                ->onlyInput('email');
+        }
 
-            if ($user->role !== $role) {
-                Auth::logout();
+        // Mengambil akun yang berhasil login
+        $user = Auth::user();
 
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-
-                return back()
-                    ->withErrors([
-                        'email' => 'Akun tidak sesuai dengan halaman login yang dipilih.',
-                    ])
-                    ->onlyInput('email');
-            }
-
+        // Mengarahkan berdasarkan role akun
+        if ($user->role === 'opd') {
             $request->session()->regenerate();
-
-            if ($role === 'petugas') {
-                return redirect()->route('prototype.petugas');
-            }
 
             return redirect()->route('prototype.opd');
         }
 
+        if ($user->role === 'petugas') {
+            $request->session()->regenerate();
+
+            return redirect()->route('prototype.petugas');
+        }
+
+        // Logout jika role tidak dikenali
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return back()
             ->withErrors([
-                'email' => 'Email atau kata sandi salah.',
+                'email' => 'Akun tidak memiliki hak akses yang sesuai.',
             ])
             ->onlyInput('email');
     }
+
 
     /**
      * Logout
@@ -197,6 +198,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('pilih-login');
+        return redirect()->route('login');
     }
 }

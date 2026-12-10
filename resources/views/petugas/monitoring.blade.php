@@ -279,10 +279,7 @@
 
         /* DOWNLOAD */
         .download-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+            display: block;
             margin-top: 23px;
             padding: 21px 23px;
             background: #fff;
@@ -322,6 +319,52 @@
             font-size: 12px;
             line-height: 1.6;
             margin: 0;
+        }
+
+        .report-filter {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+            align-items: end;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #edf1f5;
+        }
+
+        .report-filter .form-label {
+            display: block;
+            color: #344b63;
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 7px;
+        }
+
+        .report-filter .form-control {
+            min-height: 42px;
+            border: 1px solid #dce5ef;
+            border-radius: 7px;
+            color: #344b63;
+            font-size: 12px;
+            box-shadow: none;
+        }
+
+        .report-filter .form-control:focus {
+            border-color: #80b7e2;
+            box-shadow: 0 0 0 3px rgba(57, 135, 196, .10);
+        }
+
+        .report-filter .btn-download {
+            min-height: 42px;
+        }
+
+        @media (max-width: 760px) {
+            .report-filter {
+                grid-template-columns: 1fr;
+            }
+
+            .report-filter .btn-download {
+                width: 100%;
+            }
         }
 
         .btn-download {
@@ -471,8 +514,6 @@
             }
 
             .download-section {
-                align-items: flex-start;
-                flex-direction: column;
                 padding: 18px;
             }
 
@@ -809,7 +850,7 @@
 
     </section>
 
-    {{-- DOWNLOAD REPORT --}}
+    {{-- DOWNLOAD REPORT BERDASARKAN RENTANG TANGGAL --}}
     <section class="download-section">
 
         <div class="download-info">
@@ -822,17 +863,53 @@
                     Laporan Monitoring Subdomain
                 </h6>
                 <p class="download-description">
-                    Unduh laporan yang memuat jumlah seluruh subdomain,
-                    subdomain aktif, dan subdomain nonaktif.
+                    Pilih tanggal mulai dan tanggal akhir untuk mengunduh
+                    hasil pemeriksaan monitoring dalam rentang tersebut.
                 </p>
             </div>
         </div>
 
-        <a href="{{ route('petugas.monitoring.download') }}"
-           class="btn-download">
-            <i class="bi bi-download"></i>
-            Download Laporan PDF
-        </a>
+        @if ($errors->any())
+            <div class="alert alert-danger mt-3 mb-0" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <form action="{{ route('petugas.monitoring.download') }}"
+              method="GET"
+              class="report-filter">
+
+            <div>
+                <label for="tanggal_mulai" class="form-label">
+                    Tanggal Mulai
+                </label>
+                <input type="date"
+                       id="tanggal_mulai"
+                       name="tanggal_mulai"
+                       class="form-control"
+                       value="{{ request('tanggal_mulai') }}"
+                       required>
+            </div>
+
+            <div>
+                <label for="tanggal_selesai" class="form-label">
+                    Tanggal Akhir
+                </label>
+                <input type="date"
+                       id="tanggal_selesai"
+                       name="tanggal_selesai"
+                       class="form-control"
+                       value="{{ request('tanggal_selesai') }}"
+                       required>
+            </div>
+
+            <button type="submit" class="btn-download">
+                <i class="bi bi-download"></i>
+                Download Laporan PDF
+            </button>
+
+        </form>
 
     </section>
 

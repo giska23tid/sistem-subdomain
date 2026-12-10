@@ -264,7 +264,7 @@
             </div>
         @endif
 
-        <form action="{{ route('login.petugas.submit') }}" method="POST">
+        <form action="{{ route('login.submit') }}" method="POST">
             @csrf
 
             <div class="field">
@@ -300,13 +300,8 @@
 
         </form>
 
-        <div class="register-link">
-            Belum memiliki akun petugas?
-            <a href="{{ route('register.petugas') }}">Daftar Petugas</a>
-        </div>
-
-        <a href="{{ route('pilih-login') }}" class="back-link">
-            ← Kembali ke halaman utama
+        <a href="{{ route('login') }}" class="back-link">
+            ← Kembali ke halaman login
         </a>
 
     </div>

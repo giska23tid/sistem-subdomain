@@ -862,7 +862,7 @@
 
                     <p>
                         <i class="bi bi-file-earmark-check"></i>
-                        Fotokopi kartu ASN.
+                        kartu ASN.
                     </p>
 
                 </div>

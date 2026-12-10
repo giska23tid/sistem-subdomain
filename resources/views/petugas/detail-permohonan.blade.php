@@ -336,16 +336,125 @@
             padding: 9px 12px;
             background: #eaf4fd;
             color: #1769a6;
+            border: none;
             text-decoration: none;
             border-radius: 8px;
+            font-family: inherit;
             font-size: 11px;
             font-weight: 700;
             white-space: nowrap;
+            cursor: pointer;
             transition: .2s;
         }
 
         .document-button:hover {
             background: #d8eafa;
+        }
+
+        /* MODAL DOKUMEN */
+        .document-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(12, 29, 49, .72);
+        }
+
+        .document-modal.show {
+            display: flex;
+        }
+
+        .document-modal-content {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1000px;
+            height: 90vh;
+            max-height: 850px;
+            overflow: hidden;
+            background: #fff;
+            border-radius: 13px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .25);
+            animation: modalFadeIn .2s ease;
+        }
+
+        .document-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 19px;
+            border-bottom: 1px solid #e5ebf2;
+            background: #fff;
+        }
+
+        .document-modal-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            color: #123b65;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .document-modal-title i {
+            color: #1769a6;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .document-modal-title span {
+            overflow-wrap: anywhere;
+        }
+
+        .document-modal-close {
+            display: grid;
+            place-items: center;
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 8px;
+            background: #f1f4f8;
+            color: #52647a;
+            font-size: 19px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .document-modal-close:hover {
+            background: #ffe9e9;
+            color: #bd3b3b;
+        }
+
+        .document-modal-body {
+            flex: 1;
+            min-height: 0;
+            background: #e9eef5;
+        }
+
+        .document-modal-body iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* DECISION */
@@ -532,6 +641,14 @@
             .content-card {
                 padding: 19px;
             }
+
+            .document-modal {
+                padding: 10px;
+            }
+
+            .document-modal-content {
+                height: 92vh;
+            }
         }
 
         @media (max-width: 560px) {
@@ -583,6 +700,14 @@
 
             .button {
                 width: 100%;
+            }
+
+            .document-modal-header {
+                padding: 12px;
+            }
+
+            .document-modal-title {
+                font-size: 12px;
             }
         }
     </style>
@@ -806,7 +931,7 @@
                     $jenisDokumen = [
                         'surat_permohonan' => 'Surat Permohonan Nama Subdomain',
                         'surat_penunjukan_pengelola' => 'Surat Penunjukan Pengelola',
-                        'kartu_asn' => 'Fotokopi Kartu ASN',
+                        'kartu_asn' => 'Kartu ASN',
                     ];
                 @endphp
 
@@ -838,15 +963,16 @@
                         </div>
 
                         @if ($dokumen && $dokumen->path_file)
-                            <a
-                                href="{{ asset('storage/' . ltrim($dokumen->path_file, '/')) }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                            <button
+                                type="button"
                                 class="document-button"
+                                data-open-document
+                                data-document-url="{{ asset('storage/' . ltrim($dokumen->path_file, '/')) }}"
+                                data-document-name="{{ $namaDokumen }}"
                             >
                                 <i class="bi bi-eye"></i>
                                 Lihat Dokumen
-                            </a>
+                            </button>
                         @else
                             <span class="status rejected">
                                 <i class="bi bi-x-circle"></i>
@@ -860,6 +986,41 @@
 
             </div>
         </section>
+
+        {{-- MODAL UNTUK MELIHAT DOKUMEN --}}
+        <div
+            class="document-modal"
+            id="documentModal"
+            aria-hidden="true"
+        >
+            <div class="document-modal-content" role="dialog" aria-modal="true" aria-labelledby="documentModalTitle">
+
+                <div class="document-modal-header">
+                    <div class="document-modal-title">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                        <span id="documentModalTitle">Dokumen Persyaratan</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="document-modal-close"
+                        id="closeDocumentModal"
+                        aria-label="Tutup dokumen"
+                    >
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <div class="document-modal-body">
+                    <iframe
+                        id="documentFrame"
+                        src="about:blank"
+                        title="Pratinjau Dokumen Persyaratan"
+                    ></iframe>
+                </div>
+
+            </div>
+        </div>
 
         {{-- KEPUTUSAN PETUGAS --}}
         <section class="content-card">
@@ -1062,6 +1223,74 @@
         </footer>
 
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const documentModal = document.getElementById('documentModal');
+            const documentFrame = document.getElementById('documentFrame');
+            const documentModalTitle = document.getElementById('documentModalTitle');
+            const closeDocumentModal = document.getElementById('closeDocumentModal');
+
+            // MEMBUKA MODAL DOKUMEN
+            document.querySelectorAll('[data-open-document]').forEach(function (button) {
+
+                button.addEventListener('click', function () {
+
+                    const documentUrl = this.dataset.documentUrl;
+                    const documentName = this.dataset.documentName;
+
+                    if (!documentUrl) {
+                        return;
+                    }
+
+                    documentModalTitle.textContent = documentName;
+                    documentFrame.src = documentUrl;
+
+                    documentModal.classList.add('show');
+                    documentModal.setAttribute('aria-hidden', 'false');
+
+                    document.body.style.overflow = 'hidden';
+
+                });
+
+            });
+
+            // MENUTUP MODAL
+            function closeModal() {
+
+                documentModal.classList.remove('show');
+                documentModal.setAttribute('aria-hidden', 'true');
+
+                // Menghentikan tampilan dokumen setelah modal ditutup
+                documentFrame.src = 'about:blank';
+
+                document.body.style.overflow = '';
+
+            }
+
+            closeDocumentModal.addEventListener('click', closeModal);
+
+            // MENUTUP MODAL KETIKA AREA LUAR DIKLIK
+            documentModal.addEventListener('click', function (event) {
+
+                if (event.target === documentModal) {
+                    closeModal();
+                }
+
+            });
+
+            // MENUTUP MODAL DENGAN TOMBOL ESC
+            document.addEventListener('keydown', function (event) {
+
+                if (event.key === 'Escape' && documentModal.classList.contains('show')) {
+                    closeModal();
+                }
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>

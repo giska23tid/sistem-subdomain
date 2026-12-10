@@ -1,14 +1,13 @@
 
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\AuthController;
 
 use App\Http\Controllers\Opd\DashboardOpdController;
 use App\Http\Controllers\Opd\PermohonanOpdController;
 use App\Http\Controllers\Opd\PerubahanSubdomainController;
+use App\Http\Controllers\Opd\SubdomainOpdController;
 
 use App\Http\Controllers\Petugas\DashboardPetugasController;
 use App\Http\Controllers\Petugas\LaporanMonitoringController;
@@ -18,63 +17,37 @@ use App\Http\Controllers\Petugas\PermohonanPerubahanController;
 use App\Http\Controllers\Petugas\DetailPerubahanController;
 use App\Http\Controllers\Petugas\SubdomainController;
 use App\Http\Controllers\Petugas\MonitoringController;
-use App\Http\Controllers\Opd\SubdomainOpdController;
 use App\Http\Controllers\Petugas\SuratTindakLanjutController;
 
 
 // ==================================================
-// LANDING PAGE
+// LANDING PAGE DAN LOGIN
 // ==================================================
 
+// Halaman utama langsung menampilkan login gabungan
 Route::get('/', function () {
-    return view('auth.pilih-login');
+    return view('auth.login-opd');
 })->name('pilih-login');
 
-
-// ==================================================
-// LOGIN
-// ==================================================
-
+// Halaman login
 Route::get('/login', function () {
-    return redirect()->route('pilih-login');
+    return view('auth.login-opd');
 })->name('login');
 
-Route::get('/login/opd', function () {
-    return view('auth.login-opd');
-})->name('login.opd');
-
-Route::get('/login/petugas', function () {
-    return view('auth.login-petugas');
-})->name('login.petugas');
-
-Route::post('/login/opd', [AuthController::class, 'loginOpd'])
-    ->name('login.opd.submit');
-
-Route::post('/login/petugas', [AuthController::class, 'loginPetugas'])
-    ->name('login.petugas.submit');
-
+// Proses login gabungan OPD dan Petugas
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.submit');
 
 
 // ==================================================
 // REGISTER
 // ==================================================
 
+// Pendaftaran akun OPD
 Route::get('/register/opd', function () {
     return view('auth.register-opd');
 })->name('register.opd');
 
-Route::get('/register/petugas', function () {
-    return view('auth.register-petugas');
-})->name('register.petugas');
-
-// Registrasi Petugas
-// Registrasi Petugas
-Route::post('/register/petugas', [
-    AuthController::class,
-    'registerPetugas'
-])->name('register.petugas.submit');
-
-// Registrasi OPD
 Route::post('/register/opd', [
     AuthController::class,
     'registerOpd'
@@ -94,17 +67,17 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // HALAMAN OPD
 // ==================================================
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'role:opd'])->group(function () {
 
     // Dashboard OPD
-    Route::get('/prototype/opd', [DashboardOpdController::class, 'index'])
-        ->name('prototype.opd');
+    Route::get('/prototype/opd', [
+        DashboardOpdController::class,
+        'index'
+    ])->name('prototype.opd');
 
 
     // PENDAFTARAN SUBDOMAIN
     Route::get('/prototype/pendaftaran', function () {
-        abort_unless(auth()->user()->role === 'opd', 403);
-
         return view('opd.pendaftaran');
     })->name('prototype.pendaftaran');
 
@@ -132,27 +105,31 @@ Route::middleware('auth')->group(function () {
         'index'
     ])->name('prototype.subdomain');
 
+
     // DOWNLOAD SURAT TINDAK LANJUT OPD
     Route::get('/prototype/opd/permohonan/{id}/surat', [
         SuratTindakLanjutController::class,
         'downloadOpd'
     ])->name('opd.surat.download');
 
-    // Mengunduh surat oleh OPD
-    Route::get(
-        '/prototype/opd/surat/{id}/download',
-        [SuratTindakLanjutController::class, 'downloadOpd']
-    )->name('opd.surat.download');
 
-    Route::post(
-        '/prototype/opd/notifikasi/{id}/dibaca',
-        [DashboardOpdController::class, 'tandaiDibaca']
-    )->name('opd.notifikasi.dibaca');
+    // ALTERNATIF DOWNLOAD SURAT OPD
+    Route::get('/prototype/opd/surat/{id}/download', [
+        SuratTindakLanjutController::class,
+        'downloadOpd'
+    ])->name('opd.surat.download.alternatif');
 
-    Route::post(
-        '/prototype/opd/notifikasi/dibaca-semua',
-        [DashboardOpdController::class, 'tandaiSemuaDibaca']
-    )->name('opd.notifikasi.dibacaSemua');
+
+    // NOTIFIKASI OPD
+    Route::post('/prototype/opd/notifikasi/{id}/dibaca', [
+        DashboardOpdController::class,
+        'tandaiDibaca'
+    ])->name('opd.notifikasi.dibaca');
+
+    Route::post('/prototype/opd/notifikasi/dibaca-semua', [
+        DashboardOpdController::class,
+        'tandaiSemuaDibaca'
+    ])->name('opd.notifikasi.dibacaSemua');
 
 });
 
@@ -161,7 +138,7 @@ Route::middleware('auth')->group(function () {
 // HALAMAN PETUGAS DISKOMINFOTIK
 // ==================================================
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'role:petugas'])->group(function () {
 
     // DASHBOARD PETUGAS
     Route::get('/prototype/petugas', [
@@ -205,13 +182,18 @@ Route::middleware('auth')->group(function () {
     ])->name('petugas.perubahan');
 
 
+    // LIHAT DOKUMEN PERMOHONAN PERUBAHAN
+    Route::get('/prototype/petugas/perubahan/dokumen/{id}', [
+        DetailPerubahanController::class,
+        'lihatDokumen'
+    ])->name('petugas.perubahan.dokumen');
+
+
     // DETAIL PERMOHONAN PERUBAHAN
     Route::get('/prototype/petugas/perubahan/{id}', [
         DetailPerubahanController::class,
         'show'
     ])->name('petugas.detail-perubahan');
-
-
     // MENERIMA PERMOHONAN PERUBAHAN
     Route::post('/prototype/petugas/perubahan/{id}/terima', [
         DetailPerubahanController::class,
@@ -247,7 +229,7 @@ Route::middleware('auth')->group(function () {
     ])->name('petugas.monitoring.store');
 
 
-    // DOWNLOAD LAPORAN PDF BARU
+    // DOWNLOAD LAPORAN PDF
     Route::get('/prototype/petugas/monitoring/download', [
         LaporanMonitoringController::class,
         'downloadBaru'
@@ -267,6 +249,7 @@ Route::middleware('auth')->group(function () {
         'downloadUlang'
     ])->name('petugas.laporan.download');
 
+
     // ==================================================
     // SURAT TINDAK LANJUT PERMOHONAN
     // ==================================================
@@ -277,18 +260,18 @@ Route::middleware('auth')->group(function () {
         'downloadPetugas'
     ])->name('petugas.surat.pendaftaran');
 
+
     // DOWNLOAD SURAT PERUBAHAN
     Route::get('/prototype/petugas/perubahan/{id}/surat', [
         SuratTindakLanjutController::class,
         'downloadPetugas'
     ])->name('petugas.surat.perubahan');
 
-    // SURAT TINDAK LANJUT
 
-    // Mengunduh surat oleh Petugas
-    Route::get(
-        '/prototype/petugas/surat/{id}/download',
-        [SuratTindakLanjutController::class, 'downloadPetugas']
-    )->name('petugas.surat.download');
+    // DOWNLOAD SURAT TINDAK LANJUT
+    Route::get('/prototype/petugas/surat/{id}/download', [
+        SuratTindakLanjutController::class,
+        'downloadPetugas'
+    ])->name('petugas.surat.download');
 
 });

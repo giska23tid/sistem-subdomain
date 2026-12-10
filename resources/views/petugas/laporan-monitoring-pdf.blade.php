@@ -287,6 +287,13 @@
     </div>
 
     <div class="tanggal">
+        <strong>Periode Monitoring:</strong>
+        @if ($tanggalMulai && $tanggalSelesai)
+            {{ $tanggalMulai->format('d-m-Y') }} s.d. {{ $tanggalSelesai->format('d-m-Y') }}
+        @else
+            Periode tidak tercatat (laporan lama)
+        @endif
+        <br>
         Rengat, {{ $tanggal }}
     </div>
 
@@ -297,17 +304,17 @@
     <table class="ringkasan">
         <tr>
             <td>
-                <div class="label">Total Subdomain</div>
+                <div class="label">Total Pemeriksaan</div>
                 <div class="angka">{{ $total }}</div>
             </td>
 
             <td>
-                <div class="label">Subdomain Aktif</div>
+                <div class="label">Hasil Aktif</div>
                 <div class="angka">{{ $aktif }}</div>
             </td>
 
             <td>
-                <div class="label">Subdomain Nonaktif</div>
+                <div class="label">Hasil Nonaktif</div>
                 <div class="angka">{{ $nonaktif }}</div>
             </td>
         </tr>
@@ -355,18 +362,22 @@
                     </td>
                 </tr>
 
-                @if (!empty($item['catatan']))
+                @if ((!empty($item['catatan']) && $item['catatan'] !== '-') || !empty($item['petugas']))
                     <tr>
                         <td colspan="6">
-                            <strong>Catatan:</strong>
-                            {{ $item['catatan'] }}
+                            @if (!empty($item['catatan']) && $item['catatan'] !== '-')
+                                <strong>Catatan:</strong> {{ $item['catatan'] }}
+                            @endif
+                            @if (!empty($item['petugas']))
+                                <br><strong>Petugas:</strong> {{ $item['petugas'] }}
+                            @endif
                         </td>
                     </tr>
                 @endif
             @empty
                 <tr>
                     <td colspan="6" class="center">
-                        Belum terdapat data monitoring subdomain.
+                        Tidak terdapat data monitoring pada rentang tanggal yang dipilih.
                     </td>
                 </tr>
             @endforelse

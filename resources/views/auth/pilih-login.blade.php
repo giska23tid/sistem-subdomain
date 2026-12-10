@@ -294,7 +294,7 @@
         </p>
 
         <!-- LOGIN OPD -->
-        <a href="{{ route('login.opd') }}" class="role-card">
+        <a href="{{ route('login') }}" class="role-card">
 
             <div class="role-icon">
                 <svg viewBox="0 0 24 24">
@@ -321,7 +321,7 @@
         </a>
 
         <!-- LOGIN PETUGAS -->
-        <a href="{{ route('login.petugas') }}" class="role-card">
+        <a href="{{ route('login') }}" class="role-card">
 
             <div class="role-icon">
                 <svg viewBox="0 0 24 24">

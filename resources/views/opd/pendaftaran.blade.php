@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -554,6 +553,148 @@
             margin-top: 3px;
         }
 
+
+        /* CONTOH SURAT */
+        .example-letter-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 19px 21px;
+            margin-bottom: 22px;
+            background: #fff;
+            border: 1px solid #dce8f3;
+            border-radius: 13px;
+            box-shadow: 0 3px 14px rgba(23, 55, 90, .035);
+        }
+
+        .example-letter-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .example-letter-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #1769a6;
+            background: #eaf4fd;
+            border-radius: 11px;
+            font-size: 22px;
+        }
+
+        .example-letter-info h3 {
+            color: #1c3859;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .example-letter-info p {
+            color: #8290a3;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .btn-view-example {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-shrink: 0;
+            padding: 10px 15px;
+            color: #1769a6;
+            background: #fff;
+            border: 1px solid #b8d3e9;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .btn-view-example:hover {
+            background: #eaf4fd;
+            border-color: #1769a6;
+        }
+
+        /* MODAL PREVIEW PDF */
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(13, 29, 48, .72);
+        }
+
+        .pdf-modal.show {
+            display: flex;
+        }
+
+        .pdf-modal-content {
+            width: 100%;
+            max-width: 1000px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #fff;
+            border-radius: 13px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .2);
+        }
+
+        .pdf-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+        .pdf-modal-header h3 {
+            color: #123b65;
+            font-size: 14px;
+        }
+
+        .pdf-modal-close {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 8px;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .pdf-modal-close:hover {
+            color: #c43c46;
+            background: #fff0f1;
+        }
+
+        .pdf-modal-body {
+            flex: 1;
+            min-height: 0;
+            background: #e9eef5;
+        }
+
+        .pdf-modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
         /* RESPONSIVE */
         @media (max-width: 1000px) {
             .main-content {
@@ -578,6 +719,23 @@
         }
 
         @media (max-width: 560px) {
+            .example-letter-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .btn-view-example {
+                width: 100%;
+            }
+
+            .pdf-modal {
+                padding: 8px;
+            }
+
+            .pdf-modal-content {
+                height: 92vh;
+            }
+
             .main-content {
                 padding: 18px 12px 25px;
             }
@@ -684,6 +842,30 @@
                 </div>
             </div>
         @endif
+
+        {{-- CONTOH SURAT PENDAFTARAN --}}
+        <div class="example-letter-card">
+            <div class="example-letter-info">
+                <div class="example-letter-icon">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                </div>
+
+                <div>
+                    <h3>Contoh Surat Permohonan Nama Subdomain</h3>
+                    <p>
+                        Lihat format surat yang perlu disiapkan
+                        sebelum mengajukan pendaftaran subdomain.
+                    </p>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="btn-view-example"
+                    id="openPdfModal">
+                <i class="bi bi-eye"></i>
+                Lihat Contoh Surat
+            </button>
+        </div>
 
         {{-- INFORMASI PERSYARATAN --}}
         <div class="info-banner">
@@ -1012,6 +1194,37 @@
 
     </main>
 
+    {{-- MODAL PREVIEW CONTOH SURAT PDF --}}
+    <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+        <div class="pdf-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="pdfModalTitle">
+
+            <div class="pdf-modal-header">
+                <h3 id="pdfModalTitle">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                    Contoh Surat Permohonan Nama Subdomain
+                </h3>
+
+                <button type="button"
+                        class="pdf-modal-close"
+                        id="closePdfModal"
+                        aria-label="Tutup">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="pdf-modal-body">
+                <iframe
+                    id="pdfFrame"
+                    title="Contoh Surat Permohonan Nama Subdomain"
+                    src="about:blank">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
     <script>
         const MAX_FILE_SIZE = 2 * 1024 * 1024;
         const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
@@ -1270,6 +1483,50 @@
 
         // Kondisi awal
         updateFormState();
+
+        // MODAL PREVIEW CONTOH SURAT PDF
+        const pdfModal = document.getElementById('pdfModal');
+        const openPdfModal = document.getElementById('openPdfModal');
+        const closePdfModal = document.getElementById('closePdfModal');
+        const pdfFrame = document.getElementById('pdfFrame');
+        const pdfUrl = @json(asset('dokumen/contoh-surat/contoh-surat-pendaftaran-subdomain.pdf'));
+
+        function showPdfModal() {
+            pdfFrame.src = pdfUrl;
+            pdfModal.classList.add('show');
+            pdfModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            closePdfModal.focus();
+        }
+
+        function hidePdfModal() {
+            pdfModal.classList.remove('show');
+            pdfModal.setAttribute('aria-hidden', 'true');
+            pdfFrame.src = 'about:blank';
+            document.body.style.overflow = '';
+            openPdfModal.focus();
+        }
+
+        openPdfModal.addEventListener('click', showPdfModal);
+        closePdfModal.addEventListener('click', hidePdfModal);
+
+        // Tutup modal ketika area luar diklik
+        pdfModal.addEventListener('click', function(event) {
+            if (event.target === pdfModal) {
+                hidePdfModal();
+            }
+        });
+
+        // Tutup modal dengan tombol Escape
+        document.addEventListener('keydown', function(event) {
+            if (
+                event.key === 'Escape' &&
+                pdfModal.classList.contains('show')
+            ) {
+                hidePdfModal();
+            }
+        });
+
     </script>
 
 </body>

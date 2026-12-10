@@ -123,12 +123,18 @@
             <span>Sistem Informasi Subdomain</span>
         </div>
 
-        <a href="{{ $isPetugas ? route('login.petugas') : route('login.opd') }}"
-           class="logout-link"
-           onclick="return confirm('Apakah kamu yakin ingin keluar?')">
-            <span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span>
-            <span class="nav-text">Keluar</span>
-        </a>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+
+            <button type="submit"
+                    class="logout-link"
+                    onclick="return confirm('Apakah kamu yakin ingin keluar?')">
+                <span class="nav-icon">
+                    <i class="bi bi-box-arrow-right"></i>
+                </span>
+                <span class="nav-text">Keluar</span>
+            </button>
+        </form>
     </div>
 
 </aside>

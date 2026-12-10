@@ -11,6 +11,8 @@ class LaporanMonitoring extends Model
     protected $fillable = [
         'nama_laporan',
         'tanggal_laporan',
+        'tanggal_mulai',
+        'tanggal_selesai',
         'total_subdomain',
         'subdomain_aktif',
         'subdomain_nonaktif',
@@ -19,6 +21,8 @@ class LaporanMonitoring extends Model
 
     protected $casts = [
         'tanggal_laporan' => 'date',
+        'tanggal_mulai' => 'date',
+        'tanggal_selesai' => 'date',
         'data_subdomain' => 'array',
     ];
 }

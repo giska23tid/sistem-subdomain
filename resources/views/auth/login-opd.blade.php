@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login OPD | Sistem Informasi Subdomain</title>
+    <title>Login | Sistem Informasi Subdomain</title>
 
     <style>
         * {
@@ -172,23 +171,14 @@
             color: #64748b;
         }
 
-        .register-link a,
-        .back-link {
+        .register-link a {
             color: #1769a6;
             font-weight: 600;
             text-decoration: none;
         }
 
-        .register-link a:hover,
-        .back-link:hover {
+        .register-link a:hover {
             text-decoration: underline;
-        }
-
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 17px;
-            font-size: 13px;
         }
 
         @media (max-width: 750px) {
@@ -227,9 +217,9 @@
         <h1>Sistem Informasi Pengelolaan Permohonan dan Monitoring Subdomain</h1>
 
         <p>
-            Selamat datang di portal Perangkat Daerah.
-            Silakan masuk menggunakan akun yang telah
-            didaftarkan untuk mengelola permohonan subdomain.
+            Selamat datang di portal Sistem Informasi Subdomain.
+            Silakan masuk menggunakan email dan password akun
+            yang telah terdaftar untuk mengakses layanan sistem.
         </p>
 
         <div class="left-footer">
@@ -241,10 +231,10 @@
     <!-- BAGIAN KANAN -->
     <div class="login-right">
 
-        <h2>Login OPD</h2>
+        <h2>Login</h2>
 
         <p class="subtitle">
-            Masukkan email dan password akun OPD untuk melanjutkan.
+            Masukkan email dan password akun Anda untuk melanjutkan.
         </p>
 
         <!-- NOTIFIKASI REGISTRASI -->
@@ -263,7 +253,7 @@
             </div>
         @endif
 
-        <form action="{{ route('login.opd.submit') }}" method="POST">
+        <form action="{{ route('login.submit') }}" method="POST">
             @csrf
 
             <div class="field">
@@ -274,7 +264,7 @@
                     id="email"
                     name="email"
                     value="{{ old('email') }}"
-                    placeholder="Masukkan email OPD"
+                    placeholder="Masukkan email"
                     autocomplete="email"
                     required
                 >
@@ -303,10 +293,6 @@
             Belum memiliki akun?
             <a href="{{ route('register.opd') }}">Daftar OPD</a>
         </div>
-
-        <a href="{{ route('pilih-login') }}" class="back-link">
-            ← Kembali ke halaman utama
-        </a>
 
     </div>
 
