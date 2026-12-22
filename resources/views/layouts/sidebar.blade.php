@@ -9,7 +9,8 @@
     {{-- BRAND / LOGO --}}
     <div class="sidebar-header">
         <div class="sidebar-logo">
-            <i class="bi bi-buildings-fill"></i>
+            <img src="{{ asset('images/logo-diskominfotik.jpg') }}"
+                 alt="Logo Diskominfotik Inhu">
         </div>
 
         <div class="sidebar-brand">
@@ -25,6 +26,7 @@
         <div class="sidebar-user-icon">
             <i class="bi {{ $isPetugas ? 'bi-person-badge-fill' : 'bi-building-fill' }}"></i>
         </div>
+
         <div class="sidebar-user-info">
             <span>{{ $isPetugas ? 'PANEL PETUGAS' : 'PANEL OPD' }}</span>
             <small>{{ $isPetugas ? 'Pengelola Sistem' : 'Perangkat Daerah' }}</small>
@@ -53,7 +55,9 @@
         {{-- MENU OPD --}}
         @if ($role === 'opd')
 
-            <div class="sidebar-label sidebar-label-group">LAYANAN SUBDOMAIN</div>
+            <div class="sidebar-label sidebar-label-group">
+                LAYANAN SUBDOMAIN
+            </div>
 
             <a href="{{ route('prototype.pendaftaran') }}"
                class="{{ request()->routeIs('prototype.pendaftaran') ? 'active' : '' }}">
@@ -76,7 +80,9 @@
         {{-- MENU PETUGAS --}}
         @elseif ($role === 'petugas')
 
-            <div class="sidebar-label sidebar-label-group">PENGELOLAAN</div>
+            <div class="sidebar-label sidebar-label-group">
+                PENGELOLAAN
+            </div>
 
             <a href="{{ route('petugas.pendaftaran') }}"
                class="{{ request()->routeIs('petugas.pendaftaran') ? 'active' : '' }}">
@@ -96,7 +102,9 @@
                 <span class="nav-text">Data Subdomain</span>
             </a>
 
-            <div class="sidebar-label sidebar-label-group">PEMANTAUAN</div>
+            <div class="sidebar-label sidebar-label-group">
+                PEMANTAUAN
+            </div>
 
             <a href="{{ route('petugas.monitoring') }}"
                class="{{ request()->routeIs('petugas.monitoring*') ? 'active' : '' }}">
@@ -116,6 +124,7 @@
 
     {{-- BAGIAN BAWAH --}}
     <div class="sidebar-bottom">
+
         <div class="sidebar-divider"></div>
 
         <div class="sidebar-footer-info">
@@ -129,12 +138,15 @@
             <button type="submit"
                     class="logout-link"
                     onclick="return confirm('Apakah kamu yakin ingin keluar?')">
+
                 <span class="nav-icon">
                     <i class="bi bi-box-arrow-right"></i>
                 </span>
+
                 <span class="nav-text">Keluar</span>
             </button>
         </form>
+
     </div>
 
 </aside>

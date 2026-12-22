@@ -43,16 +43,31 @@
             justify-content: center;
         }
 
-        .logo {
-            width: 65px;
-            height: 65px;
-            border-radius: 15px;
-            background: rgba(255,255,255,0.15);
+        /* BAGIAN LOGO */
+        .logo-container {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
-            margin-bottom: 30px;
+            gap: 25px;
+            margin-bottom: 35px;
+            width: 100%;
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 10px;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .login-left h1 {
@@ -181,6 +196,7 @@
             text-decoration: underline;
         }
 
+        /* RESPONSIVE */
         @media (max-width: 750px) {
             .login-container {
                 grid-template-columns: 1fr;
@@ -188,6 +204,16 @@
 
             .login-left {
                 padding: 35px 30px;
+            }
+
+            .logo-container {
+                gap: 20px;
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                width: 95px;
+                height: 95px;
             }
 
             .login-left h1 {
@@ -202,6 +228,17 @@
                 padding: 40px 30px;
             }
         }
+
+        @media (max-width: 400px) {
+            .logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-container {
+                gap: 15px;
+            }
+        }
     </style>
 </head>
 
@@ -212,7 +249,26 @@
     <!-- BAGIAN KIRI -->
     <div class="login-left">
 
-        <div class="logo">🏢</div>
+        <!-- DUA LOGO BERDAMPINGAN -->
+        <div class="logo-container">
+
+            <!-- LOGO KABUPATEN INDRAGIRI HULU -->
+            <div class="logo">
+                <img
+                    src="{{ asset('images/logo-inhu.png') }}"
+                    alt="Logo Kabupaten Indragiri Hulu"
+                >
+            </div>
+
+            <!-- LOGO DISKOMINFOTIK -->
+            <div class="logo">
+                <img
+                    src="{{ asset('images/logo-diskominfotik.jpg') }}"
+                    alt="Logo Diskominfotik"
+                >
+            </div>
+
+        </div>
 
         <h1>Sistem Informasi Pengelolaan Permohonan dan Monitoring Subdomain</h1>
 
