@@ -601,6 +601,69 @@
 
     </div>
 
+    {{-- DOWNLOAD REPORT BERDASARKAN RENTANG TANGGAL --}}
+    <section class="download-section">
+
+        <div class="download-info">
+            <div class="download-icon">
+                <i class="bi bi-file-earmark-pdf"></i>
+            </div>
+
+            <div>
+                <h6 class="download-title">
+                    Laporan Monitoring Subdomain
+                </h6>
+                <p class="download-description">
+                    Pilih tanggal mulai dan tanggal akhir untuk mengunduh
+                    hasil pemeriksaan monitoring dalam rentang tersebut.
+                </p>
+            </div>
+        </div>
+
+        @if ($errors->any())
+            <div class="alert alert-danger mt-3 mb-0" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <form action="{{ route('petugas.monitoring.download') }}"
+              method="GET"
+              class="report-filter">
+
+            <div>
+                <label for="tanggal_mulai" class="form-label">
+                    Tanggal Mulai
+                </label>
+                <input type="date"
+                       id="tanggal_mulai"
+                       name="tanggal_mulai"
+                       class="form-control"
+                       value="{{ request('tanggal_mulai') }}"
+                       required>
+            </div>
+
+            <div>
+                <label for="tanggal_selesai" class="form-label">
+                    Tanggal Akhir
+                </label>
+                <input type="date"
+                       id="tanggal_selesai"
+                       name="tanggal_selesai"
+                       class="form-control"
+                       value="{{ request('tanggal_selesai') }}"
+                       required>
+            </div>
+
+            <button type="submit" class="btn-download">
+                <i class="bi bi-download"></i>
+                Download Laporan PDF
+            </button>
+
+        </form>
+
+    </section>
+
     {{-- MONITORING TABLE --}}
     <section class="content-card">
 
@@ -847,69 +910,6 @@
                 </tbody>
             </table>
         </div>
-
-    </section>
-
-    {{-- DOWNLOAD REPORT BERDASARKAN RENTANG TANGGAL --}}
-    <section class="download-section">
-
-        <div class="download-info">
-            <div class="download-icon">
-                <i class="bi bi-file-earmark-pdf"></i>
-            </div>
-
-            <div>
-                <h6 class="download-title">
-                    Laporan Monitoring Subdomain
-                </h6>
-                <p class="download-description">
-                    Pilih tanggal mulai dan tanggal akhir untuk mengunduh
-                    hasil pemeriksaan monitoring dalam rentang tersebut.
-                </p>
-            </div>
-        </div>
-
-        @if ($errors->any())
-            <div class="alert alert-danger mt-3 mb-0" role="alert">
-                <i class="bi bi-exclamation-circle-fill me-2"></i>
-                {{ $errors->first() }}
-            </div>
-        @endif
-
-        <form action="{{ route('petugas.monitoring.download') }}"
-              method="GET"
-              class="report-filter">
-
-            <div>
-                <label for="tanggal_mulai" class="form-label">
-                    Tanggal Mulai
-                </label>
-                <input type="date"
-                       id="tanggal_mulai"
-                       name="tanggal_mulai"
-                       class="form-control"
-                       value="{{ request('tanggal_mulai') }}"
-                       required>
-            </div>
-
-            <div>
-                <label for="tanggal_selesai" class="form-label">
-                    Tanggal Akhir
-                </label>
-                <input type="date"
-                       id="tanggal_selesai"
-                       name="tanggal_selesai"
-                       class="form-control"
-                       value="{{ request('tanggal_selesai') }}"
-                       required>
-            </div>
-
-            <button type="submit" class="btn-download">
-                <i class="bi bi-download"></i>
-                Download Laporan PDF
-            </button>
-
-        </form>
 
     </section>
 

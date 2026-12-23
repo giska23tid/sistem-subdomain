@@ -52,9 +52,9 @@
 /* LOGO DISKOMINFOTIK */
 
 .sidebar-logo {
-    width: 43px;
-    height: 43px;
-    min-width: 43px;
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
 
     display: flex;
     align-items: center;
@@ -74,11 +74,11 @@
 .sidebar-logo img {
     display: block;
 
-    width: 32px;
-    height: 32px;
+    width: 65px;
+    height: 65px;
 
-    max-width: 32px;
-    max-height: 32px;
+    max-width: 65px;
+    max-height: 65px;
 
     object-fit: contain;
 }

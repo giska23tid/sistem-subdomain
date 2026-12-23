@@ -18,6 +18,7 @@ use App\Http\Controllers\Petugas\DetailPerubahanController;
 use App\Http\Controllers\Petugas\SubdomainController;
 use App\Http\Controllers\Petugas\MonitoringController;
 use App\Http\Controllers\Petugas\SuratTindakLanjutController;
+use App\Http\Controllers\Petugas\ManajemenUserController;
 
 
 // ==================================================
@@ -69,7 +70,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware(['auth', 'role:opd'])->group(function () {
 
-    // Dashboard OPD
+    // DASHBOARD OPD
     Route::get('/prototype/opd', [
         DashboardOpdController::class,
         'index'
@@ -194,6 +195,8 @@ Route::middleware(['auth', 'role:petugas'])->group(function () {
         DetailPerubahanController::class,
         'show'
     ])->name('petugas.detail-perubahan');
+
+
     // MENERIMA PERMOHONAN PERUBAHAN
     Route::post('/prototype/petugas/perubahan/{id}/terima', [
         DetailPerubahanController::class,
@@ -214,6 +217,42 @@ Route::middleware(['auth', 'role:petugas'])->group(function () {
         'index'
     ])->name('petugas.subdomain');
 
+
+    // ==================================================
+    // MANAJEMEN USER PETUGAS
+    // ==================================================
+
+    // MENAMPILKAN DAFTAR USER PETUGAS
+    Route::get('/prototype/petugas/users', [
+        ManajemenUserController::class,
+        'index'
+    ])->name('petugas.users');
+
+
+    // MENAMBAHKAN USER PETUGAS
+    Route::post('/prototype/petugas/users', [
+        ManajemenUserController::class,
+        'store'
+    ])->name('petugas.users.store');
+
+
+    // MENGUBAH PASSWORD USER PETUGAS
+    Route::put('/prototype/petugas/users/{id}/password', [
+        ManajemenUserController::class,
+        'updatePassword'
+    ])->name('petugas.users.password');
+
+
+    // MENGHAPUS USER PETUGAS
+    Route::delete('/prototype/petugas/users/{id}', [
+        ManajemenUserController::class,
+        'destroy'
+    ])->name('petugas.users.destroy');
+
+
+    // ==================================================
+    // MONITORING
+    // ==================================================
 
     // HALAMAN MONITORING
     Route::get('/prototype/petugas/monitoring', [

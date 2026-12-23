@@ -263,7 +263,7 @@
             <!-- LOGO DISKOMINFOTIK -->
             <div class="logo">
                 <img
-                    src="{{ asset('images/logo-diskominfotik.jpg') }}"
+                    src="{{ asset('images/logo-diskominfotik.png') }}"
                     alt="Logo Diskominfotik"
                 >
             </div>

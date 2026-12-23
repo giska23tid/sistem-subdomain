@@ -9,7 +9,7 @@
     {{-- BRAND / LOGO --}}
     <div class="sidebar-header">
         <div class="sidebar-logo">
-            <img src="{{ asset('images/logo-diskominfotik.jpg') }}"
+            <img src="{{ asset('images/logo-diskominfotik.png') }}"
                  alt="Logo Diskominfotik Inhu">
         </div>
 
@@ -100,6 +100,13 @@
                class="{{ request()->routeIs('petugas.subdomain') ? 'active' : '' }}">
                 <span class="nav-icon"><i class="bi bi-globe2"></i></span>
                 <span class="nav-text">Data Subdomain</span>
+            </a>
+
+            {{-- MANAJEMEN USER --}}
+            <a href="{{ route('petugas.users') }}"
+               class="{{ request()->routeIs('petugas.users*') ? 'active' : '' }}">
+                <span class="nav-icon"><i class="bi bi-people-fill"></i></span>
+                <span class="nav-text">Manajemen User</span>
             </a>
 
             <div class="sidebar-label sidebar-label-group">
