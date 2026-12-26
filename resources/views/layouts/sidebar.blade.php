@@ -77,6 +77,17 @@
                 <span class="nav-text">Subdomain Saya</span>
             </a>
 
+            <a href="{{ route('opd.informasi-akun') }}"
+            class="nav-link {{ request()->routeIs('opd.informasi-akun') ? 'active' : '' }}">
+
+                <span class="nav-icon">
+                    <i class="bi bi-person-circle"></i>
+                </span>
+
+                <span class="nav-text">Informasi Akun</span>
+
+            </a>
+
         {{-- MENU PETUGAS --}}
         @elseif ($role === 'petugas')
 

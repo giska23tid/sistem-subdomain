@@ -19,7 +19,7 @@ use App\Http\Controllers\Petugas\SubdomainController;
 use App\Http\Controllers\Petugas\MonitoringController;
 use App\Http\Controllers\Petugas\SuratTindakLanjutController;
 use App\Http\Controllers\Petugas\ManajemenUserController;
-
+use App\Http\Controllers\Opd\InformasiAkunController;
 
 // ==================================================
 // LANDING PAGE DAN LOGIN
@@ -131,6 +131,23 @@ Route::middleware(['auth', 'role:opd'])->group(function () {
         DashboardOpdController::class,
         'tandaiSemuaDibaca'
     ])->name('opd.notifikasi.dibacaSemua');
+
+    // ==================================================
+    // INFORMASI AKUN OPD
+    // ==================================================
+
+    // MENAMPILKAN INFORMASI AKUN
+    Route::get('/prototype/opd/informasi-akun', [
+        InformasiAkunController::class,
+        'index'
+    ])->name('opd.informasi-akun');
+
+
+    // MENGUBAH PASSWORD AKUN OPD
+    Route::put('/prototype/opd/informasi-akun/password', [
+        InformasiAkunController::class,
+        'updatePassword'
+    ])->name('opd.informasi-akun.password');
 
 });
 
@@ -312,5 +329,17 @@ Route::middleware(['auth', 'role:petugas'])->group(function () {
         SuratTindakLanjutController::class,
         'downloadPetugas'
     ])->name('petugas.surat.download');
+
+
+    // Manajemen Akun OPD
+    Route::put('/prototype/petugas/users/opd/{id}', [
+        ManajemenUserController::class,
+        'updateOpd'
+    ])->name('petugas.users.opd.update');
+
+    Route::put('/prototype/petugas/users/opd/{id}/password', [
+        ManajemenUserController::class,
+        'updateOpdPassword'
+    ])->name('petugas.users.opd.password');
 
 });
